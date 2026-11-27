@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "br.com.rgasparin"
-version = "1.0-alpha1"
+version = "v0.0.1-alpha.2"
 
 repositories {
     mavenCentral()

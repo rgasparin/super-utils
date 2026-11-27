@@ -51,14 +51,18 @@ public class CopyToFolderAction extends AnAction {
             }
 
             try {
-                Path sourcePath = Path.of(file.getPath());
-                Path projectRoot = Path.of(Objects.requireNonNull(Objects.requireNonNull(e.getProject()).getBasePath()));
-                Path webappRoot = projectRoot.resolve("src/main/webapp");
+                Path sourcePath = Path.of(file.getPath()).normalize();
+                Path suffix = Path.of("src", "main", "webapp");
+                Path webappRoot = sourcePath.getParent();
 
-                if (!sourcePath.startsWith(webappRoot)) {
+                while (webappRoot != null && !webappRoot.endsWith(suffix)) {
+                    webappRoot = webappRoot.getParent();
+                }
+
+                if (webappRoot == null) {
                     Messages.showErrorDialog(
                             e.getProject(),
-                            "Le fichier n’est pas dans le dossier webapp.",
+                            "Le fichier n’est pas dans le dossier webapp.\n" + sourcePath,
                             "Erreur"
                     );
                     return;
