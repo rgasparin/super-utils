@@ -1,0 +1,60 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>br.com.rgasparin.super-utils</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Super-Utils</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor email="rgasparin@gmail.com">Robyson Gasparin</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+    <p>Tools to support development by simplifying folder management, path configuration and developer productivity.</p>
+    <ul>
+        <li>Copy the selected file to the server folder from the Project view</li>
+        <li>Change the destination folder from the Tools menu</li>
+    </ul>
+    <p>Outils pour accompagner le développement, en facilitant la gestion des dossiers, la configuration des chemins et l'amélioration de la productivité des développeurs.</p>
+    <ul>
+        <li>Copier le fichier sélectionné vers le dossier du serveur depuis la vue Projet</li>
+        <li>Modifier le dossier de destination depuis le menu Outils</li>
+    </ul>
+    ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <actions>
+        <action id="CopyToFolderAction"
+                class="br.com.rgasparin.superutils.CopyToFolderAction"
+                text="Copier vers le serveur"
+                description="Copie le fichier sélectionné dans le dossier du serveur.">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+        <group id="meu.plugin.submenu"
+               text="Super Utils"
+               description="Menu super utils"
+               popup="true">
+
+            <action id="ConfigPluginAction"
+                    class="br.com.rgasparin.superutils.ConfigPluginAction"
+                    text="Modifier le répertoire de destination"
+                    description="Permet de redéfinir le dossier de destination utilisé pour la copie.">
+            </action>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </group>
+    </actions>
+
+
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+
+    </extensions>
+</idea-plugin>
